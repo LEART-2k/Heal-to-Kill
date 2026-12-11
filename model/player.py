@@ -1,14 +1,15 @@
-from mathematics.vector import Vector2
-from model.protocols import HasPosition
+from attrs import define
+
+import model.protocols as proto
 
 
-class Player(HasPosition):
-    def __init__(self, position: Vector2) -> None:
-        self.__position: Vector2 = position
+@define
+class Player(proto.Player):
+    _rigid_body: proto.RigidBody
 
     @property
-    def position(self) -> Vector2:
-        return self.__position
+    def rigid_body(self) -> proto.RigidBody:
+        return self._rigid_body
 
-    def move(self, offset: Vector2) -> None:
-        self.__position = self.__position + offset
+    def update(self, dt: float) -> None:
+        self._rigid_body.update(dt)
