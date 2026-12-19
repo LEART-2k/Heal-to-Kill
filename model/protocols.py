@@ -1,5 +1,6 @@
 from abc import ABC, abstractmethod
 
+from mathematics.rectangle import Rectangle
 from mathematics.vector import Vector2
 
 
@@ -23,6 +24,12 @@ class RigidBody(ABC):
         ...
 
 
+class PlayerBody(RigidBody):
+    @abstractmethod
+    def try_jump(self) -> bool:
+        ...
+
+
 class Player(ABC):
     @property
     @abstractmethod
@@ -31,4 +38,11 @@ class Player(ABC):
 
     @abstractmethod
     def update(self, dt: float) -> None:
+        ...
+
+
+class Platform(ABC):
+    @property
+    @abstractmethod
+    def hitbox(self) -> Rectangle:
         ...
