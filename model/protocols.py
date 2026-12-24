@@ -1,7 +1,20 @@
-from abc import ABC, abstractmethod
+from abc import ABC, ABCMeta, abstractmethod
 
 from mathematics.rectangle import Rectangle
 from mathematics.vector import Vector2
+
+
+class Collider(ABC):
+    @abstractmethod
+    def is_colliding_with(self, other: "Collider", self_position: Vector2, other_position: Vector2) -> bool:
+        ...
+
+
+class ColliderRectangle(Collider, metaclass=ABCMeta):
+    @property
+    @abstractmethod
+    def shape(self) -> Vector2:
+        ...
 
 
 class RigidBody(ABC):

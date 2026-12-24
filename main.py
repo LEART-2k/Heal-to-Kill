@@ -1,4 +1,3 @@
-from mathematics.rectangle import Rectangle
 from mathematics.vector import Vector2Int, Vector2
 from model.collision_resolver import CollisionResolver
 from model.gravity import Gravity
@@ -23,14 +22,22 @@ GRAVITY = 1500.0
 def main() -> None:
     window = Window(UPS, IS_FULLSCREEN, TITLE, SCREEN_SHAPE)
 
-    floor_shape = Vector2(SCREEN_SHAPE.x, FLOOR_HEIGHT)
-    floor = Platform(Rectangle(Vector2.zero(), floor_shape))
+    platforms = [
+        Platform.make(position=Vector2.zero(),
+                      shape=Vector2(SCREEN_SHAPE.x, FLOOR_HEIGHT)),
+
+        Platform.make(position=Vector2(720, 146),
+                      shape=Vector2(160, 24)),
+
+        Platform.make(position=Vector2(920, 236),
+                      shape=Vector2(160, 24)),
+    ]
 
     body = PlayerBody(position=Vector2(640, 360),
                       speed=240.0,
                       shape=PLAYER_SHAPE.as_vector2,
                       gravity=Gravity(GRAVITY),
-                      collision_resolver=CollisionResolver(floor))
+                      collision_resolver=CollisionResolver(lambda: platforms))
     player = Player(body)
 
     FullscreenSwitcher.make(window)
@@ -38,13 +45,15 @@ def main() -> None:
     PlayerJumpInputer.make(window, body)
     window.update_started.subscribe(player.update)
 
-    drawer = Drawer(PLAYER_SHAPE)
-    window.draw_event.subscribe(lambda: drawer.draw(player, floor))
+    drawer = Drawer(player, lambda: platforms, PLAYER_SHAPE)
+    window.draw_event.subscribe(drawer.draw)
+
     window.run()
 
 
 if __name__ == '__main__':
     main()
+
 
 # print("Hello World")
 # print("Hello World")
